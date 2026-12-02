@@ -353,7 +353,7 @@ The dashboard provides an overview of:
 - Sub-category sales contribution.
 - State-wise order count.
 
-![Power BI Assignment 2 Dashboard](images/dashboard.png)
+![Power BI Assignment 2 Dashboard](dashboard.png)
 
 ## 8. Key Insights Explored
 
