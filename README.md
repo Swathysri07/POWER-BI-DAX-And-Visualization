@@ -123,22 +123,19 @@ Revenue per Order =
 
 ```dax
 Sales Category =
+Sales Category =
 IF(
-    'Order Details'[Amount] >=
-    CALCULATE(
-        AVERAGE('Order Details'[Amount]),
-        ALL('Order Details')
-    ),
+    'Order Details'[Amount] >
+    AVERAGE('Order Details'[Amount]),
     "Above Average",
     "Below Average"
 )
 ```
 
 **Explanation:**
-- Calculates the overall average Amount.
-- Compares each row's Amount with the overall average.
-- Classifies records as Above Average or Below Average.
-- Uses `ALL()` to calculate the average across the complete Order Details table.
+- This formula uses the IF() function to compare each row's Amount with the average Amount in the Order Details table.
+- If the Amount is greater than the average, it returns Above Average.
+- Otherwise, it returns Below Average.
 
 ### 5.2 DAX Measures
 
@@ -152,13 +149,11 @@ The following measures were created to calculate important business metrics.
 
 ```dax
 Order Count =
-DISTINCTCOUNT('Order Details'[Order ID])
+COUNTA('Order Details'[Order ID])
 ```
 
 **Explanation:**
-- Uses `DISTINCTCOUNT()` to count unique Order IDs.
-- Avoids counting the same order multiple times when it contains multiple product-detail rows.
-- Supports order volume analysis.
+- The COUNTA() function counts all non-blank values in the Order ID column, including both text and numeric values.
 
 #### 2. Average Profit in Delhi
 
@@ -175,9 +170,8 @@ CALCULATE(
 ```
 
 **Explanation:**
-- Uses `AVERAGE()` to calculate average profit.
-- Uses `CALCULATE()` to apply a city-based filter.
-- Considers only records where the City is Delhi.
+-The AVERAGE() function calculates the average Profit. 
+-The CALCULATE() function modifies the filter context so that the calculation considers records associated with Delhi.
 
 #### 3. Year-to-Date (YTD) Sales
 
@@ -186,17 +180,17 @@ CALCULATE(
 **DAX Formula:**
 
 ```dax
-YTD Sales =
-TOTALYTD(
-    SUM('List of Orders'[Amount]),
-    'List of Orders'[Order Date]
+Year-to-Date (YTD) Sales =
+CALCULATE(
+    SUM('Order Details'[Amount]),
+    DATESYTD('List of Orders'[Order Date])
 )
 ```
 
 **Explanation:**
-- Uses `SUM()` to calculate total sales.
-- Uses `TOTALYTD()` to accumulate sales from the beginning of the year.
-- Uses Order Date as the date column for the time-intelligence calculation.
+- SUM() calculates the total Amount.
+- DATESYTD() returns the dates from the beginning of the year up to the current date in the filter context.
+- CALCULATE() evaluates the total sales using that date range.
 
 *Note: For reliable YTD calculations, the Order Date column should have a valid date data type. A dedicated continuous Date table is recommended for more robust time-intelligence reporting.*
 
