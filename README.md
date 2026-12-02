@@ -401,9 +401,11 @@ Power-BI-Ecommerce-Sales-Analysis/
 
 | File | Description |
 |---|---|
-| PowerBI_Assignment2.pbix | Power BI report containing calculated columns, measures, and visualizations. |
-| README.md | Project documentation. |
+| PowerBI_DAX & VISUALIZATION.pbix | Power BI report containing dashboards,calculated columns, measures, and visualizations. |
+| Documentation_Dax and Visualization | Project documentation. |
 | images/dashboard.png | Screenshot of the completed dashboard. |
+| Instruction file_Power BI 2| File containing Project details |
+| RAW Dataset| Folder containing raw datasets|
 
 ## 12. Conclusion
 
